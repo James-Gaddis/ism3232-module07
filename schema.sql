@@ -5,8 +5,16 @@
 CREATE TABLE IF NOT EXISTS appointments (
     appointment_id TEXT PRIMARY KEY,
     customer TEXT NOT NULL,
-    item     TEXT NOT NULL,
-    status   TEXT NOT NULL
+    item TEXT NOT NULL,
+    status TEXT NOT NULL,
+    availability TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS change_appointment (
+    number INTEGER PRIMARY KEY AUTOINCREMENT,
+    appointment_id TEXT NOT NULL,
+    new_time TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'under review'
 );
 
 CREATE TABLE IF NOT EXISTS products (
@@ -15,20 +23,15 @@ CREATE TABLE IF NOT EXISTS products (
     stock INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS change_appointment (
-    number      INTEGER PRIMARY KEY AUTOINCREMENT,
-    appointment_id    TEXT NOT NULL,
-    new_address TEXT NOT NULL,
-    status      TEXT NOT NULL DEFAULT 'under review'
-);
-
-INSERT OR IGNORE INTO appointments (appointment_id, customer, item, status) VALUES
-    ('A100', 'Arthur Morgan', 'cello', 'in progress'),
-    ('A101', 'Hilary Hahn', 'violin', 'Ready for pickup'),
-    ('A102', 'Yo-Yo Ma', 'cello', 'in queue'),
-    ('A103', 'Chris McDuffie', 'bass', 'in queue'),
-    ('A104', 'John Viola', 'viola', 'in progress'),
-    ('A105', 'Andrea Szar', 'Bow', 'Ready for pickup');
+INSERT OR IGNORE INTO appointments
+    (appointment_id, customer, item, status, availability)
+VALUES
+    ('A100', 'Arthur Morgan', 'cello', 'in progress', '3:00 PM'),
+    ('A101', 'Hilary Hahn', 'violin', 'Ready for pickup', '1:00 PM'),
+    ('A102', 'Yo-Yo Ma', 'cello', 'in queue', '2:00 PM'),
+    ('A103', 'Chris McDuffie', 'bass', 'in queue', '4:00 PM'),
+    ('A104', 'John Viola', 'viola', 'in progress', '10:00 AM'),
+    ('A105', 'Andrea Szar', 'Bow', 'Ready for pickup', '11:00 AM');
 
 INSERT OR IGNORE INTO products (name, price, stock) VALUES
     ('Violin', 450.00, 12),
