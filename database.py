@@ -150,3 +150,17 @@ def reject_request(db_file, number):
 def all_appointments(db_file):
     """Return all appointments for the staff interface."""
     return query_all(db_file, "SELECT * FROM appointments ORDER BY appointment_id")
+
+
+def appointments_by_status(db_file):
+    """Return how many appointments have each status."""
+    sql = (
+        "SELECT status, COUNT(*) AS appointments "
+        "FROM appointments GROUP BY status ORDER BY status"
+    )
+    return query_all(db_file, sql)
+
+
+def restock(db_file, name, stock):
+    """Set how many of one product are in stock."""
+    change(db_file, "UPDATE products SET stock = ? WHERE name = ?", (stock, name))

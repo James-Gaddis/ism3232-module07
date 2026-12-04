@@ -74,3 +74,31 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.approve_request(db_file, 1) is False
     assert database.find_request(db_file, 1)["status"] == "rejected"
     assert database.waiting_requests(db_file) == []
+
+
+def test_status_report_counts_appointments(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.appointments_by_status(db_file)
+
+    assert report == [
+        {"status": "Ready for pickup", "appointments": 2},
+        {"status": "in progress", "appointments": 2},
+        {"status": "in queue", "appointments": 2},
+    ]
+
+
+def test_restock(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.restock(db_file, "Violin", 25)
+
+    assert database.find_product(db_file, "Violin")["stock"] == 25
+
+
+def test_restock_leaves_other_products_unchanged(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.restock(db_file, "Violin", 25)
+
+    assert database.find_product(db_file, "Violin")["stock"] == 25
+    assert database.find_product(db_file, "Viola")["stock"] == 4

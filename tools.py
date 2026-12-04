@@ -9,12 +9,13 @@ class CrescendoTools:
         self.db_file = db_file
 
     def tool_list(self):
+        """Return the available chatbot tools."""
         return [
-            "look_up_appointment",
-            "check_stock",
-            "check_status",
-            "reschedule_appointment",
-            "check_request",
+            self.look_up_appointment,
+            self.check_stock,
+            self.check_status,
+            self.reschedule_appointment,
+            self.check_request,
         ]
 
     def clean(self, arguments, key):
